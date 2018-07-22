@@ -30,22 +30,28 @@ OnJoin:
     ActionBar:
         Enabled: true
         Message: '&6Welcome Back &5{player}&6!'
-    BossBarMessages:
-        Enabled: true
+BossBarMessages:
+    Enabled: true
+    World_Whitelist_Enabled: false
+    Random_Order: false
+    World_Whitelist:
+    - world
+    Number_Of_Messages: 3
+    1:
+        Message: '&1BossBar #1'
+        Color: 'green'
+        Style: '6'
         Time: 10
-        Number_Of_Messages: 3
-        1:
-            Message: '&1BossBar #1'
-            Color: 'green'
-            Style: '6'
-        2:
-            Message: '&2BossBar #2'
-            Color: 'blue'
-            Style: '6'
-        3:
-            Message: '&3BossBar #3'
-            Color: 'red'
-            Style: '6'
+    2:
+        Message: '&2BossBar #2'
+        Color: 'blue'
+        Style: '6'
+        Time: 10
+    3:
+        Message: '&3BossBar #3'
+        Color: 'red'
+        Style: '6'
+        Time: 10
 ```
 ## Bstats
 `bstats: true`  
@@ -85,7 +91,7 @@ OnJoin:
         Enabled: true
         Message: '&6Welcome Back &5{player}&6!'
 ```
-## Boss Bar
+## Boss Bar Messages
 ```yaml
 BossBar:
    Enabled: true
@@ -144,26 +150,39 @@ The message that will be shown. ({player} will be replaced by the player name.)
 Boss Bar Messages is an announcement system for bossbars. You can add as many messages as you want.
 ```yaml
 BossBarMessages:
-        Enabled: true
+    Enabled: true
+    World_Whitelist_Enabled: false
+    Random_Order: false
+    World_Whitelist:
+    - world
+    Number_Of_Messages: 3
+    1:
+        Message: '&1BossBar #1'
+        Color: 'green'
+        Style: '6'
         Time: 10
-        Number_Of_Messages: 3
-        1:
-            Message: '&1BossBar #1'
-            Color: 'green'
-            Style: '6'
-        2:
-            Message: '&2BossBar #2'
-            Color: 'blue'
-            Style: '6'
-        3:
-            Message: '&3BossBar #3'
-            Color: 'red'
-            Style: '6'
+    2:
+        Message: '&2BossBar #2'
+        Color: 'blue'
+        Style: '6'
+        Time: 10
+    3:
+        Message: '&3BossBar #3'
+        Color: 'red'
+        Style: '6'
+        Time: 10
 ```
 `Enabled: true`  
 Whether or not there will be boss bar announcements.   
-`Time: 10'`   
-The time in seconds of how long each announcement will remain on screen.   
+`World_Whitelist_Enabled: false`  
+If the world whitelist is enabled.    
+`Random_Order: false`  
+If the messages play in a random order. **Note: works best with more than 3 messages.**  
+```yaml
+World_Whitelist:
+    - world
+```   
+When enabled it is the list of worlds that the messages show up in.   
 `Number_Of_Messages: 3`   
 How many messages you have. **(Must match the number that you have in the config below!)**  
 ```yaml
@@ -171,6 +190,7 @@ How many messages you have. **(Must match the number that you have in the config
     Message: '&1BossBar #1'
     Color: 'green'
     Style: '6'
+    Time: 10
 ```
 `1:`  
 The current message id. **(Note: The id's must be in numerical order. Random numbers or words are not allow.)**  
@@ -180,3 +200,5 @@ The message that will be displayed.
 The color of the boss bar.  
 `Style: '6'`  
 The style of the boss bar.  
+`Time: 10`  
+ The time in seconds that the message remains on screen.  
