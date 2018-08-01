@@ -1,4 +1,5 @@
 # Overview
+(This page covers configuration for 1.5.1.2)
 ```yaml
 ############################################################
 #                        UltraBar                          #
@@ -7,6 +8,8 @@
 #Here is some more information on it like what it collects and how to disable it all togeather and not just for this plugin.
 # https://bstats.org/getting-started
 bstats: true
+#If the plugin should check for updates. It will not if set to false. (Note: The plugin does not automaticly update.)
+update_checker: true
 #Note time is in seconds!
 WorldGuardRegion:
     Enabled: true
@@ -56,6 +59,9 @@ BossBarMessages:
 ## Bstats
 `bstats: true`  
 This option allows you to disable bstats.
+## Update Checker
+`update_checker: true`  
+This option allows you to disable the update checker.  
 # World Guard Region
 Note: This option requires world guard to be installed.
 ```yaml
