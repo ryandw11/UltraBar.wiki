@@ -1,5 +1,5 @@
 # Overview
-(This page covers configuration for 1.5.1.2)
+(This page covers configuration for 1.5.2)
 ```yaml
 ############################################################
 #                        UltraBar                          #
