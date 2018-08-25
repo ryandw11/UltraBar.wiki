@@ -1,5 +1,6 @@
 # Overview
-(This page covers configuration for 1.5.2)
+(This page covers configuration for 1.6.0)
+(Will be updated to be more organized at a later time)
 ```yaml
 ############################################################
 #                        UltraBar                          #
@@ -15,6 +16,9 @@ WorldGuardRegion:
     Enabled: true
     Message: '&6<< &b%region% &6>>'
     Message2: '&b%region% &3<<>> &6and &c%number%&6 more.'
+############################################################
+#                     Event Messages                       #
+############################################################
 OnJoin:
     BossBar:
         Enabled: true
@@ -33,6 +37,47 @@ OnJoin:
     ActionBar:
         Enabled: true
         Message: '&6Welcome Back &5{player}&6!'
+        
+OnDeath:
+    BossBar:
+        Enabled: true
+        Message: '&6Welcome Back &5{player}&6!'
+        Color: 'green'
+        Time: 10
+        Style: '6'
+        Health: 1
+    Title:
+        Enabled: true
+        Message: '&6Welcome Back &5{player}&6'
+        SubTitle: '&bto the best server ever!'
+        fadein: 5
+        fadeout: 5
+        time: 20
+    ActionBar:
+        Enabled: true
+        Message: '&6Welcome Back &5{player}&6!'
+        
+OnCommand:
+    list:
+        - examplecmd
+    examplecmd:
+        BossBar:
+            Message: '&6You ran a command!'
+            Color: 'green'
+            Time: 10
+            Style: '6'
+            Health: 1
+        ActionBar:
+            Message: '&6ActionBars can be used&6!'
+        Title:
+            Message: '&6Along with titles.&6'
+            SubTitle: '&bThese support placeholderapi!'
+            fadein: 5
+            fadeout: 5
+            time: 20
+################################################################
+#                        Anouncements                          #
+################################################################
 BossBarMessages:
     Enabled: true
     World_Whitelist_Enabled: false
@@ -55,6 +100,40 @@ BossBarMessages:
         Color: 'red'
         Style: '6'
         Time: 10
+Title_Announcements:
+    Enabled: false
+    Random_Order: false
+    Number_Of_Messages: 3
+    Time: 20
+    1:
+        Message: '&6Message 1&6'
+        SubTitle: '&bMeassage 1'
+        fadein: 5
+        fadeout: 5
+        time: 20
+    2:
+        Message: '&6Message 2&6'
+        SubTitle: '&bMessage 2'
+        fadein: 5
+        fadeout: 5
+        time: 20
+    3:
+        Message: '&6Message 3&6'
+        SubTitle: '&bMessage 3'
+        fadein: 5
+        fadeout: 5
+        time: 20
+Action_Announcements:
+    Enabled: false
+    Random_Order: false
+    Number_Of_Messages: 3
+    Time: 10
+    1:
+        Message: 'Message 1'
+    2:
+        Message: 'Message 2'
+    3:
+        Message: 'Message 3'
 ```
 ## Bstats
 `bstats: true`  
@@ -76,7 +155,8 @@ This means that the worldguard region actionbar will display.
 This is what the action bar will say. (The %region% is replaced by the region name)  
 `Message2: '&b%region% &3<<>> &6and &c%number%&6 more.'`  
 This is what will be sent if there are multiple regions in that area. (%number% will be replaced by the number of regions in the area)  
-# On Join
+# Events
+## On Join
 ```yaml
 OnJoin:
     BossBar:
@@ -97,6 +177,77 @@ OnJoin:
         Enabled: true
         Message: '&6Welcome Back &5{player}&6!'
 ```
+## On death
+```yaml
+OnDeath:
+    BossBar:
+        Enabled: true
+        Message: '&6Welcome Back &5{player}&6!'
+        Color: 'green'
+        Time: 10
+        Style: '6'
+        Health: 1
+    Title:
+        Enabled: true
+        Message: '&6Welcome Back &5{player}&6'
+        SubTitle: '&bto the best server ever!'
+        fadein: 5
+        fadeout: 5
+        time: 20
+    ActionBar:
+        Enabled: true
+        Message: '&6Welcome Back &5{player}&6!'
+```
+Functions the same as the onjoin.
+## On Command
+```yaml
+OnCommand:
+    list:
+        - examplecmd
+    examplecmd:
+        BossBar:
+            Message: '&6You ran a command!'
+            Color: 'green'
+            Time: 10
+            Style: '6'
+            Health: 1
+        ActionBar:
+            Message: '&6ActionBars can be used&6!'
+        Title:
+            Message: '&6Along with titles.&6'
+            SubTitle: '&bThese support placeholderapi!'
+            fadein: 5
+            fadeout: 5
+            time: 20
+```
+This event works differently than the others. In this one in order to enable and disable the components you need to add or remove them from the configuration. There is also a `list:`. That is used for listing the commands.
+```yaml
+list:
+    - examplecmd
+```
+This is the list of commands. The values must match the subcategory you have set under OnCommand. Ex: `examplecmd:`.   
+The components work like all of the other events just without and enable option. Here is an example of what this could look like:
+```yaml
+OnCommand:
+    list:
+        - help
+        - spawn
+    help:
+        BossBar:
+            Message: '&6You asked for help!'
+            Color: 'green'
+            Time: 10
+            Style: '6'
+            Health: 1
+    spawn:
+        Title:
+            Message: '&6Teleported to:'
+            SubTitle: '&bSpawn!'
+            fadein: 5
+            fadeout: 5
+            time: 20
+```
+**Note: all commands will always be lowercase**
 ## Boss Bar Messages
 ```yaml
 BossBar:
@@ -152,7 +303,8 @@ ActionBar:
 Whether or not the actionbar displays on join.  
 `Message: '&6Welcome Back &5{player}&6!'`  
 The message that will be shown. ({player} will be replaced by the player name.)  
-# Boss Bar Messages
+# Annoucements
+## Boss Bar Messages
 Boss Bar Messages is an announcement system for bossbars. You can add as many messages as you want.
 ```yaml
 BossBarMessages:
@@ -208,3 +360,43 @@ The color of the boss bar.
 The style of the boss bar.  
 `Time: 10`  
  The time in seconds that the message remains on screen.  
+## Title Annoucements
+```yaml
+Title_Announcements:
+    Enabled: false
+    Random_Order: false
+    Number_Of_Messages: 3
+    Time: 20
+    1:
+        Message: '&6Message 1&6'
+        SubTitle: '&bMeassage 1'
+        fadein: 5
+        fadeout: 5
+        time: 20
+    2:
+        Message: '&6Message 2&6'
+        SubTitle: '&bMessage 2'
+        fadein: 5
+        fadeout: 5
+        time: 20
+    3:
+        Message: '&6Message 3&6'
+        SubTitle: '&bMessage 3'
+        fadein: 5
+        fadeout: 5
+        time: 20
+```
+## Action Annoucements
+```yaml
+Action_Announcements:
+    Enabled: false
+    Random_Order: false
+    Number_Of_Messages: 3
+    Time: 10
+    1:
+        Message: 'Message 1'
+    2:
+        Message: 'Message 2'
+    3:
+        Message: 'Message 3'
+```
