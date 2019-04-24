@@ -1,6 +1,6 @@
 # Welcome to the UltraBar wiki!  
-## 1.6.1 Pre-1
-### For: 1.11 - 1.13.1
-[Download](https://www.dropbox.com/s/31950qmmmbgduck/UltraBar-1-6-1-Pre1.jar?dl=1)
+## 1.6.2 Pre-1
+### For: 1.11 - 1.14-Pre5
+[Download](https://www.dropbox.com/s/dcak89dwr2rw322/UltraBar-1-14-Pre1.jar?dl=1)
 
-## Current Version: 1.6.0
+## Current Version: 1.6.1
