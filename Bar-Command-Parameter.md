@@ -46,7 +46,34 @@ The time parameter is used to say how long the bar will stay on screen (time in 
 ## Color Parameter
 > Parameter Key: `color, c`  
 > Parameter Value: `A valid color name.` [(see this page)](https://github.com/ryandw11/UltraBar/wiki/Boss-Bar-Colors)  
-> Example Use: `/bar time:3`  
+> Example Use: `/bar color:green`  
   
-**This parameter is required on all bars! (Except when the parameter perm:true is on the bar)**  
-The time parameter is used to say how long the bar will stay on screen (time in seconds.)
+What color the bar will be.
+
+## Style Parameter
+> Parameter Key: `style, s`  
+> Parameter Value: `A valid style.` [(see this page)](https://github.com/ryandw11/UltraBar/wiki/Boss-Bar-Styles)  
+> Example Use: `/bar style:10`  
+  
+What style the bar will be.
+
+## Progress Parameter
+> Parameter Key: `progress, prog`  
+> Parameter Value: `A decimal between 0 and 1`  
+> Example Use: `/bar prog:0.5`  
+  
+What the progress of the bar will be. (0.5 is half way done)
+
+## World Parameter
+> Parameter Key: `world, w`  
+> Parameter Value: `A world name`  
+> Example Use: `/bar w:world`  
+  
+Limit the world that players can see the bar in.
+
+## Permanent Parameter
+> Parameter Key: `perm`  
+> Parameter Value: `true`  
+> Example Use: `/bar perm:true`  
+  
+If the bar is permanently on a player's screen.
