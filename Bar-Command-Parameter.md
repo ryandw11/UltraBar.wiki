@@ -1,0 +1,52 @@
+UltraBar 2.0 introduces a brand new /bar command. This new bar command has what are called bar parameters.  
+They look like this: `player:@a`.  There are a bunch of parameters so look around here and see what they all do.
+  
+Parameters are separated into keys and values. They look like this: `key:value`  
+So for example, `player:@a`  
+`player` is the key  
+and `@a` is the value.
+The semicolon (:) must be in between the key and value always. **There can __not__ be a space between the semicolon for both the key and value!**
+
+# Required Parameters
+These parameters are required in order for the command to run.
+```
+player:
+(Except when perm:true) time: 
+msg:
+```
+
+# Parameters
+
+## Message Parameter
+> Parameter Key: `msg, message`  
+> Parameter Value: `any string. (For example: "Hello World")`  
+> Example Use: `/bar msg:"&cI am the message"`  
+  
+**This parameter is required on all bars!**  
+The message parameter is used to add a message to the bar. Color codes can be used.
+
+## Player Parameter
+> Parameter Key: `p, player, players`  
+> Parameter Value: `playername`, a collection of players: `playername1,playername2`, or `all, @a, *`  
+> Example Use: `/bar player:Ryandw11`  
+> Example Use 2: `/bar player:Ryandw11,KingTux`    
+> Example Use 3: `/bar player:@a`
+  
+**This parameter is required on all bars!**  
+Who to send the bar to. It can be a single player, a list of players, or everyone on the server.
+
+## Time Parameter
+> Parameter Key: `time, t`  
+> Parameter Value: `any integer greater than 0`  
+> Example Use: `/bar time:3`  
+  
+**This parameter is required on all bars! (Except when the parameter perm:true is on the bar)**  
+The time parameter is used to say how long the bar will stay on screen (time in seconds.)
+
+## Color Parameter
+> Parameter Key: `color, c`  
+> Parameter Value: `A valid color name.` [(see this page)](https://github.com/ryandw11/UltraBar/wiki/Boss-Bar-Colors)  
+> Example Use: `/bar time:3`  
+  
+**This parameter is required on all bars! (Except when the parameter perm:true is on the bar)**  
+The time parameter is used to say how long the bar will stay on screen (time in seconds.)
