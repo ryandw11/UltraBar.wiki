@@ -1,3 +1,5 @@
+![](https://i.imgur.com/k4wgWra.gif)
+
 UltraBar 2.0 introduces a brand new /bar command. This new bar command has what are called bar parameters.  
 They look like this: `player:@a`.  There are a bunch of parameters so look around here and see what they all do.
   
