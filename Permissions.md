@@ -70,3 +70,15 @@ Hides or shows the announcement bars.
 > command: /ultrabar hooks 
    
 Show the active hooks for the plugin.
+
+## Cancel
+> permission: ultrabar.cancel  
+> command: /ultrabar cancel  
+  
+Removes all active bars.
+
+## Clear
+> permission: ultrabar.clear  
+> command: /ultrabar clear (player)  
+  
+Removes all active bars for that player.
