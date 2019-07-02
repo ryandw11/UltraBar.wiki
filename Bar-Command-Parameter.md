@@ -78,4 +78,11 @@ Limit the world that players can see the bar in.
 > Parameter Value: `true`  
 > Example Use: `/bar perm:true`  
   
-If the bar is permanently on a player's screen.
+If the bar is permanently on a player's screen.  
+
+## Clear Parameter
+> Parameter Key: `clear`  
+> Parameter Value: `death, world`  
+> Example Use: `/bar clear:death`  
+  
+If a player dies or changes world they are removed from the boss bar. (Since version 2.1)
