@@ -23,6 +23,12 @@ Allows the user to send a bar to a list of players.
   
 Allows the user to make permanent bars.
 
+### Adding clear conditions to bars.
+> permission: ultrabar.bar.clear  
+> parameter: clear:death  
+  
+Allows the user to add clear conditions to the bars. (Since 2.1)
+
 ## ActionBar Command
 > permission: ultrabar.actionbar  
 > command: /actionbar  
