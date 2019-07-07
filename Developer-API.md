@@ -1,5 +1,29 @@
 # API for Ultra Bar.
-
+## Maven
+```xml
+<repositories>
+	<repository>
+		<id>jitpack.io</id>
+		<url>https://jitpack.io</url>
+	</repository>
+</repositories>
+<dependency>
+	<groupId>com.github.ryandw11</groupId>
+	<artifactId>UltraBar</artifactId>
+	<version>44b208de62</version>
+        <scope>provided</scope>
+</dependency>
+```
+## Gradle
+```gradle
+repositories {
+	maven { url 'https://jitpack.io' }
+}
+dependencies {
+	implementation 'com.github.ryandw11:UltraBar:44b208de62'
+}
+```
+## Ultra API Class
 ```java
 UltraBarAPI bapi = new UltraBarAPI();
 ```
