@@ -35,7 +35,9 @@ The message parameter is used to add a message to the bar. Color codes can be us
 > Example Use 3: `/bar player:@a`
   
 **This parameter is required on all bars!**  
-Who to send the bar to. It can be a single player, a list of players, or everyone on the server.
+Who to send the bar to. It can be a single player, a list of players, or everyone on the server.  
+The following permission is needed to send a bossbar to everyone: `ultrabar.bar.player.all`  
+The following permission is needed to send a bossbar to a list of players: `ultrabar.bar.player.list`
 
 ## Time Parameter
 > Parameter Key: `time, t`  
@@ -77,6 +79,7 @@ Limit the world that players can see the bar in.
 > Parameter Key: `perm`  
 > Parameter Value: `true`  
 > Example Use: `/bar perm:true`  
+> Permission: `ultrabar.bar.perm`  
   
 If the bar is permanently on a player's screen.  
 
@@ -84,5 +87,28 @@ If the bar is permanently on a player's screen.
 > Parameter Key: `clear`  
 > Parameter Value: `death, world`  
 > Example Use: `/bar clear:death`  
+> Permission: `ultrabar.bar.clear` 
   
-If a player dies or changes world they are removed from the boss bar. (Since version 2.1)
+If a player dies or changes world they are removed from the boss bar. (Since version 2.1)  
+
+## Id Parameter
+> Parameter Key: `id`  
+> Parameter Value: Any numerical value  
+> Example Use: `/bar id:1`  
+> Permission: `ultrabar.bar.id` 
+  
+Assigns an id to a bar. This can be used with the cancel command to cancel the bar(s). Ex:  
+`/ultrabar cancel 1`
+
+## Command Parameter
+> Parameter Key: `cmd, command`  
+> Parameter Value: Any command.  
+> Example Use: `/bar cmd:"say Hello there!"`  
+> Permission: `ultrabar.bar.command` 
+  
+When the time runs out on a bossbar the command is ran.   
+**Note: The command runs from the console. Make sure that you only give people you want to permission to use this parameter!**
+
+# For Developers
+You can add in custom parameters by implementing the BarParameter class.  
+[Click for more information.](a)
