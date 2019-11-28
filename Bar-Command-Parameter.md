@@ -111,4 +111,4 @@ When the time runs out on a bossbar the command is ran.
 
 # For Developers
 You can add in custom parameters by implementing the BarParameter class.  
-[Click for more information.](a)
+[Click for more information.](https://github.com/ryandw11/UltraBar/wiki/Create-Custom-Bar-Parameters)
