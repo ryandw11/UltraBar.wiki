@@ -22,14 +22,16 @@ player:
 > Parameter Value: `any string. (For example: "Hello World")`  
 > Example Use: `/utitle title:"&cI am the message"`  
   
-The message parameter is used to add a message to the title. Color codes (including Hex Color Codes `{#3B32EA}` can be used.
+The message parameter is used to add a message to the title. Color codes (including Hex Color Codes `{#3B32EA}` can be used.  
+You can also use [PlaceHolderAPI placeholders](https://github.com/PlaceholderAPI/PlaceholderAPI/wiki/Placeholders).  
 
 ## Sub Title Parameter
 > Parameter Key: `subtitle`  
 > Parameter Value: `any string. (For example: "Hello World")`  
 > Example Use: `/utitle subtitle:"{#3B32EA}I am the message"`  
   
-The message parameter is used to add a sub message to the title. Color codes (including Hex Color Codes `{#3B32EA}` can be used.
+The message parameter is used to add a sub message to the title. Color codes (including Hex Color Codes `{#3B32EA}` can be used.  
+You can also use [PlaceHolderAPI placeholders](https://github.com/PlaceholderAPI/PlaceholderAPI/wiki/Placeholders).  
 
 ## Player Parameter
 > Parameter Key: `p, player, players`  
