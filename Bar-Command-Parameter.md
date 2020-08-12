@@ -13,7 +13,7 @@ The semicolon (:) must be in between the key and value always. **There can __not
 These parameters are required in order for the command to run.
 ```
 player:
-(Except when perm:true) time: 
+(Except when persist:true) time: 
 msg:
 ```
 
@@ -75,13 +75,21 @@ What the progress of the bar will be. (0.5 is half way done)
   
 Limit the world that players can see the bar in.
 
-## Permanent Parameter
-> Parameter Key: `perm`  
+## Persistent Parameter
+> Parameter Key: `persist`, `persistent`  
 > Parameter Value: `true`  
-> Example Use: `/bar perm:true`  
-> Permission: `ultrabar.bar.perm`  
+> Example Use: `/bar persist:true`  
+> Permission: `ultrabar.bar.persistent`  
   
-If the bar is permanently on a player's screen.  
+This will effectively make the bar last forever (or until server restart).  
+
+## Permission Parameter
+> Parameter Key: `perm`, `permission`  
+> Parameter Value: `[any permission]`  
+> Example Use: `/bar perm:"ultrabar.custom.permission"`  
+> Permission: `ultrabar.bar.permission`  
+  
+This will only display the bar to those with said permissions. This does not override the player parameter, so you could use this with `player:*` or `player:notch,jeb_,ryandw11,kingtux`. If a player list is given, then only those in the list with the desired permission will be shown the bar.  
 
 ## Clear Parameter
 > Parameter Key: `clear`  
