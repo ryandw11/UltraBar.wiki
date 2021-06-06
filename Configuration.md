@@ -1,3 +1,7 @@
+# Table of Contents
+- [World Guard Region](#world-guard-region)
+- [Events](#events)
+- [Announcements](#announcements)
 # Overview
 ```yaml
 config_version: 1
@@ -5,10 +9,10 @@ config_version: 1
 #                        UltraBar                          #
 ############################################################
 #bstats is where data is sent. https://bstats.org/plugin/bukkit/UltraBar .
-#Here is some more information on it like what it collects and how to disable it all togeather and not just for this plugin.
+#Here is some more information on it like what it collects and how to disable it all together and not just for this plugin.
 # https://bstats.org/getting-started
 bstats: true
-#If the plugin should check for updates. It will not if set to false. (Note: The plugin does not automaticly update.)
+#If the plugin should check for updates. It will not if set to false. (Note: The plugin does not automatically update.)
 update_checker: true
 #Note time is in seconds!
 WorldGuardRegion:
@@ -303,7 +307,7 @@ ActionBar:
 Whether or not the actionbar displays on join.  
 `Message: '&6Welcome Back &5{player}&6!'`  
 The message that will be shown. ({player} will be replaced by the player name.)  
-# Annoucements
+# Announcements
 ## Boss Bar Messages
 Boss Bar Messages is an announcement system for boss bars. You can add as many messages as you want.
 ```yaml
