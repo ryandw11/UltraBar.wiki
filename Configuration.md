@@ -1,7 +1,6 @@
 # Overview
-(This page covers configuration for 1.6.0)
-(Will be updated to be more organized at a later time)
 ```yaml
+config_version: 1
 ############################################################
 #                        UltraBar                          #
 ############################################################
@@ -79,27 +78,28 @@ OnCommand:
 #                        Anouncements                          #
 ################################################################
 BossBarMessages:
-    Enabled: true
-    World_Whitelist_Enabled: false
-    Random_Order: false
-    World_Whitelist:
+  Enabled: true
+  World_Whitelist_Enabled: false
+  Random_Order: false
+  No_Progress: false
+  World_Whitelist:
     - world
-    Number_Of_Messages: 3
-    1:
-        Message: '&1BossBar #1'
-        Color: 'green'
-        Style: '6'
-        Time: 10
-    2:
-        Message: '&2BossBar #2'
-        Color: 'blue'
-        Style: '6'
-        Time: 10
-    3:
-        Message: '&3BossBar #3'
-        Color: 'red'
-        Style: '6'
-        Time: 10
+  Messages:
+    Message1:
+      Message: '&1BossBar #1'
+      Color: 'green'
+      Style: '6'
+      Time: 10
+    Message2:
+      Message: '&2BossBar #2'
+      Color: 'blue'
+      Style: '6'
+      Time: 10
+    Message3:
+      Message: '&3BossBar #3'
+      Color: 'red'
+      Style: '6'
+      Time: 10
 Title_Announcements:
     Enabled: false
     Random_Order: false
@@ -305,30 +305,31 @@ Whether or not the actionbar displays on join.
 The message that will be shown. ({player} will be replaced by the player name.)  
 # Annoucements
 ## Boss Bar Messages
-Boss Bar Messages is an announcement system for bossbars. You can add as many messages as you want.
+Boss Bar Messages is an announcement system for boss bars. You can add as many messages as you want.
 ```yaml
 BossBarMessages:
-    Enabled: true
-    World_Whitelist_Enabled: false
-    Random_Order: false
-    World_Whitelist:
+  Enabled: true
+  World_Whitelist_Enabled: false
+  Random_Order: false
+  No_Progress: false
+  World_Whitelist:
     - world
-    Number_Of_Messages: 3
-    1:
-        Message: '&1BossBar #1'
-        Color: 'green'
-        Style: '6'
-        Time: 10
-    2:
-        Message: '&2BossBar #2'
-        Color: 'blue'
-        Style: '6'
-        Time: 10
-    3:
-        Message: '&3BossBar #3'
-        Color: 'red'
-        Style: '6'
-        Time: 10
+  Messages:
+    Message1:
+      Message: '&1BossBar #1'
+      Color: 'green'
+      Style: '6'
+      Time: 10
+    Message2:
+      Message: '&2BossBar #2'
+      Color: 'blue'
+      Style: '6'
+      Time: 10
+    Message3:
+      Message: '&3BossBar #3'
+      Color: 'red'
+      Style: '6'
+      Time: 10
 ```
 `Enabled: true`  
 Whether or not there will be boss bar announcements.   
@@ -336,22 +337,23 @@ Whether or not there will be boss bar announcements.
 If the world whitelist is enabled.    
 `Random_Order: false`  
 If the messages play in a random order. **Note: works best with more than 3 messages.**  
+`No_Progress: false`  
+Setting this option to true will make the boss bars not count down.  
 ```yaml
 World_Whitelist:
     - world
 ```   
-When enabled it is the list of worlds that the messages show up in.   
-`Number_Of_Messages: 3`   
-How many messages you have. **(Must match the number that you have in the config below!)**  
+When enabled it is the list of worlds that the messages show up in.    
+  
 ```yaml
-1:
-    Message: '&1BossBar #1'
-    Color: 'green'
-    Style: '6'
-    Time: 10
+Message1:
+  Message: '&1BossBar #1'
+  Color: 'green'
+  Style: '6'
+  Time: 10
 ```
-`1:`  
-The current message id. **(Note: The id's must be in numerical order. Random numbers or words are not allow.)**  
+`Message1:`  
+This is the name of the message. You can put anything here as long as it is unique from the other message.  
 `Message: '&1BossBar #1'`  
 The message that will be displayed.  
 `Color: 'green'`  
@@ -360,7 +362,7 @@ The color of the boss bar.
 The style of the boss bar.  
 `Time: 10`  
  The time in seconds that the message remains on screen.  
-## Title Annoucements
+## Title Announcements
 ```yaml
 Title_Announcements:
     Enabled: false
@@ -386,7 +388,7 @@ Title_Announcements:
         fadeout: 5
         time: 20
 ```
-## Action Annoucements
+## Action Announcements
 ```yaml
 Action_Announcements:
     Enabled: false
