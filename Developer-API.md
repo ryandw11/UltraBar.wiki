@@ -1,5 +1,6 @@
 # API for Ultra Bar.
 ## Maven
+![UltraBar Maven Version](https://www.ryandw11.com/api/repo-badge/maven-releases/me.ryandw11/UltraBar)
 ```xml
 <repositories>
     <repository>
