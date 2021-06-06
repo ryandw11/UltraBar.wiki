@@ -23,7 +23,7 @@ Gets the api class.
 For everything the api contains visit the [Javadocs](https://ryandw11.github.io/UltraBar/)  
 
 ## Creating Bars
-To create a bar use the [BossBarBuilder](https://ryandw11.github.io/UltraBar/me/ryandw11/ultrabar/api/bars/BossBarBuilder.html) class. 
+To create a bar use the [BossBarBuilder](https://ryandw11.github.io/UltraBar/index.html?me/ryandw11/ultrabar/api/BossBarBuilder.html) class. 
 ```java
 BossBarBuilder bbb = new BossBarBuilder(false);
 ```
