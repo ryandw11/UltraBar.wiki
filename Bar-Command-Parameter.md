@@ -108,6 +108,14 @@ If a player dies or changes world they are removed from the boss bar. (Since ver
 Assigns an id to a bar. This can be used with the cancel command to cancel the bar(s). Ex:  
 `/ultrabar cancel 1`
 
+## Count Style
+> Parameter Key: `countStyle`, `cs`  
+> Parameter Value: `Up` or `Down`  
+> Example Use: `/bar countStyle:up`  
+> Permission: `ultrabar.bar.countstyle` 
+  
+Determines if a timed boss bar will count up or down.  
+
 ## Command Parameter
 > Parameter Key: `cmd, command`  
 > Parameter Value: Any command.  
