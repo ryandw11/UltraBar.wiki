@@ -68,7 +68,7 @@ Here is an example that dispatches a command when a boss bar terminates:
 public class CommandParameter implements BarParameter, Listener {
 	
 	public CommandParameter (){
-		Bukkit.getPluginManager().registerEvents(this, UltraBar.plugin);
+		Bukkit.getPluginManager().registerEvents(this, YourPlugin.getPlugin());
 	}
 
 	@Override
