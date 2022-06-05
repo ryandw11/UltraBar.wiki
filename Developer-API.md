@@ -36,7 +36,7 @@ BossBarBuilder bbb = new BossBarBuilder(false);
 bbb.build();
 ```
 #build() and #buildDead() return the UBossBar class. The UBossBar class is used to manipulate the bar while it is active.
-In order to get all of the active bars use [UltraBarAPI#getActiveBars()](https://ryandw11.github.io/UltraBar/me/ryandw11/ultrabar/api/UltraBarAPI.html#getActiveBars--)
+In order to get all of the active bars (being tracked) use [UltraBarAPI#getTrackedBars()](https://ryandw11.github.io/UltraBar/me/ryandw11/ultrabar/api/UltraBarAPI.html#getTrackedBars--)
 
 ## Deleting Bars
 To delete a bar you now use the following:
@@ -59,3 +59,55 @@ BAR_CANCEL - The bar is canceled using /bar cancel, /bar cancelall, or /bar rela
 BAR_TIME_OUT - The bar ran out of time.
 OUT_OF_PLAYERS - The bar had no active players
 ```
+
+## Creating Custom Bar Parameters
+In order to create a custom command parameter you can use the [BarParameter](https://ryandw11.github.io/UltraBar/me/ryandw11/ultrabar/api/parameters/BarParameter.html) interface.  
+  
+Here is an example that dispatches a command when a boss bar terminates:
+```java
+public class CommandParameter implements BarParameter, Listener {
+	
+	public CommandParameter (){
+		Bukkit.getPluginManager().registerEvents(this, UltraBar.plugin);
+	}
+
+	@Override
+	public String getPluginName() {
+		return null;
+	}
+
+	@Override
+	public List<String> aliases() {
+		List<String> aliases = new ArrayList<>();
+		aliases.add("command");
+		aliases.add("cmd");
+		return aliases;
+	}
+
+	@Override
+	public void barCreation(String value, BossBarBuilder bar, CommandSender creator) {
+		if(!creator.hasPermission("ultrabar.bar.command")) {
+			creator.sendMessage(ChatColor.RED + "You do not have permission to set a command for the bar.");
+			return;
+		}
+		bar.setData("ubcmd", value);
+	}
+	
+	@EventHandler
+	public void onBarTerminate(BarTerminateEvent evt) {
+		if(!evt.getBar().containsKey("ubcmd")) return;
+		if(evt.getReason() == TerminationReason.BAR_TIME_OUT) {
+			Bukkit.dispatchCommand(Bukkit.getConsoleSender(), evt.getBar().getData("ubcmd").trim());
+			UltraBar.plugin.getLogger().info("Ultra Bar has ran the command: " + evt.getBar().getData("ubcmd"));
+		}
+	}
+
+	@Override
+	public String tab() {
+		return "cmd";
+	}
+
+}
+```
+Then you can use [UltraBarAPI#registerParameter](https://ryandw11.github.io/UltraBar/me/ryandw11/ultrabar/api/UltraBarAPI.html#registerParameter-me.ryandw11.ultrabar.api.parameters.BarParameter-) to register your custom parameter with the plugin.
+
