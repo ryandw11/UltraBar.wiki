@@ -73,7 +73,7 @@ public class CommandParameter implements BarParameter, Listener {
 
 	@Override
 	public String getPluginName() {
-		return null;
+		return "MyPlugin";
 	}
 
 	@Override
