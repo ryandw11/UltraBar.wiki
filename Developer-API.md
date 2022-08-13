@@ -17,6 +17,7 @@
 ```
 `{version}` is the current version of the plugin, which can be found on the [SpigotMC](https://www.spigotmc.org/resources/ultra-bar.20113/) page.
 ## Ultra API Class
+**Note:** Like Bukkit, none of UltraBar's API is thread safe.
 ```java
 UltraBarAPI bapi = new UltraBarAPI();
 ```
